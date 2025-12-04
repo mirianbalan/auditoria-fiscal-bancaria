@@ -1,0 +1,4 @@
+
+DataReceita,Documento,Valor,TipoReceita,Fonte,Observacao
+02/10/2025,12345678901,150.00,Taxa de Serviços,Arrecadação,Pagamento via PIX
+05/10/2025,12345678901,300.00,IPTU,Arrecadação,Depósito banco

@@ -1,0 +1,42 @@
+
+name: Build auditoria_fiscal_bancaria (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build EXE with PyInstaller
+        run: |
+          pyinstaller --onefile --noconsole --name auditoria_fiscal_bancaria src/main.py
+        shell: bash
+
+      - name: Sanity check (headless)
+        run: |
+          if [ ! -f "dist/auditoria_fiscal_bancaria.exe" ]; then
+            echo "EXE não encontrado"; exit 1; fi
+          certutil -hashfile dist/auditoria_fiscal_bancaria.exe SHA256
+
+      - name: Publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria_fiscal_bancaria
+          path: dist/auditoria_fiscal_bancaria.exe

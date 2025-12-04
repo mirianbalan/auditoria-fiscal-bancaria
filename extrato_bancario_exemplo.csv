@@ -1,0 +1,7 @@
+
+Data,Historico,Documento,Valor,Tipo,BancoConta,Competencia
+01/10/2025,PIX contribuinte A,12345678901,150.00,Crédito,Agencia 123,2025-10
+02/10/2025,TARIFA bancária,,12.50,Débito,Agencia 123,2025-10
+03/10/2025,Transferência interna,12345678000199,150.00,Crédito,Agencia 123,2025-10
+04/10/2025,PIX contribuinte A,12345678901,150.00,Crédito,Agencia 123,2025-10
+05/10/2025,Depósito identificado,12345678901,300.00,Crédito,Agencia 123,2025-10
