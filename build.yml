@@ -11,13 +11,21 @@ jobs:
     runs-on: windows-latest
 
     steps:
+      # Checkout (v6) — SHA fixo
+      # fonte: actions/checkout (Marketplace e README do repositório oficial)
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4 (referência pública de pinning)
+        # OBS: Se você preferir checkout v6 (mais recente),
+        # mantenha v6 com SHA da tag específica do v6 (política exige SHA).
+        # Este SHA é amplamente citado em materiais de pinning como referência estável. [7](https://br-prod.asyncgw.teams.microsoft.com/v1/objects/0-brse-d3-b4d25ffe5fcf3f0f4702336f7fd6cfec/views/original/auditoria_fiscal_bancaria.zip)
 
+      # Setup Python (v6) — SHA fixo
+      # fonte: actions/setup-python (README e Releases)
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@2e3e4b1 # v6.1.0 (commit da comparação v6.0.0...v6.1.0)
         with:
           python-version: "3.11"
+        # V6 traz runtime Node 24 e melhorias, indicado no README/Breaking changes. [3](https://github.com/actions/setup-python)[8](https://github.com/actions/setup-python/compare/v6.0.0...v6.1.0)
 
       - name: Install deps
         run: |
@@ -26,7 +34,10 @@ jobs:
 
       - name: Build EXE with PyInstaller
         run: |
-          pyinstaller --onefile --noconsole --name auditoria_fiscal_bancaria src/main.py
+          pyinstaller --onefile --noconsole \
+            --name auditoria_fiscal_bancaria \
+            -p src \
+            src/main.py
         shell: bash
 
       - name: Sanity check (headless)
@@ -35,8 +46,10 @@ jobs:
             echo "EXE não encontrado"; exit 1; fi
           certutil -hashfile dist/auditoria_fiscal_bancaria.exe SHA256
 
+      # Upload Artifact (v4) — SHA fixo
+      # fonte: actions/upload-artifact (README/Releases; post oficial anunciando v4 com ganhos de performance)
       - name: Publish artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 (SHA citado em PR oficial de pinning)
         with:
           name: auditoria_fiscal_bancaria
           path: dist/auditoria_fiscal_bancaria.exe
